@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "storage_bucket_lifecycle_management_enabled",
+  "CheckTitle": "Object Storage bucket has lifecycle rules",
+  "CheckType": [],
+  "ServiceName": "storage",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "storage.bucket",
+  "Description": "**Object Storage buckets** are checked for at least one **lifecycle rule** that expires or transitions objects.",
+  "Risk": "Without lifecycle rules, data is **kept forever** by default: retention commitments are missed, old copies widen the impact of a leak, and storage cost grows unchecked.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Storage > Object Storage\n2. Open the bucket and add a lifecycle rule matching its retention policy",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Define **lifecycle rules** that match the data's **retention policy**, including expiry of old object versions and incomplete multipart uploads.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "forensics-ready"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

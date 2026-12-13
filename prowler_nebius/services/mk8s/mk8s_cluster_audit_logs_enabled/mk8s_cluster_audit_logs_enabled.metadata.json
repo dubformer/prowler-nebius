@@ -1,0 +1,34 @@
+{
+  "Provider": "nebius",
+  "CheckID": "mk8s_cluster_audit_logs_enabled",
+  "CheckTitle": "Managed Kubernetes cluster has control plane audit logs enabled",
+  "CheckType": [],
+  "ServiceName": "mk8s",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "mk8s.cluster",
+  "Description": "**Managed Kubernetes clusters** are checked for **Kubernetes API audit logging** on the control plane.",
+  "Risk": "Without audit logs, **changes to workloads, roles and secrets** cannot be attributed, and an intrusion through the Kubernetes API leaves no record.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open the Managed Kubernetes cluster\n2. Enable audit logs for the control plane",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable **control plane audit logs** and keep them long enough for investigations.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging",
+    "cluster-security"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

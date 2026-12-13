@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "compute_instance_single_network_interface",
+  "CheckTitle": "Compute instance has a single network interface",
+  "CheckType": [],
+  "ServiceName": "compute",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "compute.instance",
+  "Description": "**Compute instances** attached to **more than one network interface** are identified.",
+  "Risk": "An instance with several interfaces can **bridge networks** that are meant to stay separate, letting an attacker who compromises it move between them and bypass the security groups of one network.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Review why the instance needs several network interfaces\n2. Remove the interfaces it does not need",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Give each instance **one network interface** unless it is deliberately a router or appliance, and document those exceptions.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "trust-boundaries"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

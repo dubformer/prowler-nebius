@@ -1,0 +1,34 @@
+{
+  "Provider": "nebius",
+  "CheckID": "mk8s_cluster_public_endpoint_restricted",
+  "CheckTitle": "Managed Kubernetes API endpoint is private or limited to known addresses",
+  "CheckType": [],
+  "ServiceName": "mk8s",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "mk8s.cluster",
+  "Description": "**Managed Kubernetes clusters** are checked for a **public control plane endpoint** that accepts connections from any address.",
+  "Risk": "A Kubernetes API open to the internet is a target for **credential attacks** and **API vulnerabilities**. A successful attacker controls every workload and secret in the cluster.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open the Managed Kubernetes cluster\n2. Disable the public endpoint, or limit it to known source addresses",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use the **private endpoint** and reach it over a VPN or from inside the VPC. If a public endpoint is needed, restrict it with **allowed CIDRs**.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed",
+    "cluster-security"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

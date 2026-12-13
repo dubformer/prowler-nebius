@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "vpc_security_group_allow_ingress_from_internet_to_all_ports",
+  "CheckTitle": "Security group does not allow all ports from the internet",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "vpc.security_group",
+  "Description": "**Security groups** attached to instances are checked for **ingress rules** that allow **every port and protocol** from `0.0.0.0/0`, `::/0` or any source.",
+  "Risk": "A rule that admits all traffic from the internet removes **network filtering** entirely: every service listening on the instance, including ones meant to be internal, becomes reachable by anyone.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "nebius vpc security-rule delete --id <rule_id>",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Network > Security groups\n2. Replace the allow-all ingress rule with rules for the ports the service needs, from known sources",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Allow only the **ports and sources** each service needs, and keep administrative access on a private network.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

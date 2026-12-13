@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "compute_disk_deletion_protection_enabled",
+  "CheckTitle": "Compute disk has deletion protection enabled",
+  "CheckType": [],
+  "ServiceName": "compute",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "compute.disk",
+  "Description": "**Disks** are checked for **deletion protection** (`forbid_deletion`), which blocks deleting the disk until the flag is cleared.",
+  "Risk": "Without deletion protection, a **mistake** or a **compromised identity** can destroy a disk and its data in one call, with no recovery unless a snapshot exists.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "nebius compute disk update --id <disk_id> --forbid-deletion",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Compute > Disks\n2. Open the disk and enable deletion protection",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable **deletion protection** on disks that hold data which cannot be recreated, and keep **snapshots** of them.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

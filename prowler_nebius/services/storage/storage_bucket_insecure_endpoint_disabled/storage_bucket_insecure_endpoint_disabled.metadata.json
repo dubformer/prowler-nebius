@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "storage_bucket_insecure_endpoint_disabled",
+  "CheckTitle": "Object Storage bucket does not accept unencrypted HTTP",
+  "CheckType": [],
+  "ServiceName": "storage",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "storage.bucket",
+  "Description": "**Object Storage buckets** are checked for the **insecure (HTTP) endpoint**, which accepts requests without TLS.",
+  "Risk": "Requests over plain **HTTP** expose objects, signed URLs and request signatures to anyone on the network path, enabling **eavesdropping** and **tampering**.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Storage > Object Storage\n2. Open the bucket settings and disable the insecure endpoint",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Serve buckets over **HTTPS only** and keep the insecure endpoint disabled.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

@@ -1,0 +1,35 @@
+{
+  "Provider": "nebius",
+  "CheckID": "compute_disk_encryption_enabled",
+  "CheckTitle": "Compute disk or filesystem is encrypted at rest",
+  "CheckType": [],
+  "ServiceName": "compute",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "compute.disk",
+  "Description": "**Disks** and **shared filesystems** are checked for **encryption at rest**. Network SSD storage is always encrypted by Nebius; other types are encrypted only when encryption is chosen at creation.",
+  "Risk": "Unencrypted storage exposes data if the **underlying media** or a **snapshot** leaves the provider's control, and fails compliance requirements for data at rest.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [
+    "https://docs.nebius.com/compute/storage/types"
+  ],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "Encryption cannot be added to an existing disk:\n1. Create a new disk of an always-encrypted type, or with disk encryption enabled\n2. Copy the data to it\n3. Attach the new disk and delete the old one",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Use **Network SSD** storage, which is always encrypted, or enable **disk encryption** when creating other disk types.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

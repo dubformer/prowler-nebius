@@ -1,0 +1,34 @@
+{
+  "Provider": "nebius",
+  "CheckID": "storage_bucket_object_audit_logging_enabled",
+  "CheckTitle": "Object Storage bucket has object audit logging enabled",
+  "CheckType": [],
+  "ServiceName": "storage",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "storage.bucket",
+  "Description": "**Object Storage buckets** are checked for **object audit logging**, which records requests to objects in Nebius audit logs.",
+  "Risk": "Without object audit logs, **unauthorized reads and deletions** leave no trace, and the scope of an incident cannot be established.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Storage > Object Storage\n2. Open the bucket settings and enable object audit logging for all requests or for mutating requests",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable **object audit logging** on buckets with sensitive data, at least for **mutating** requests, and keep the logs long enough for investigations.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "logging",
+    "forensics-ready"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "storage_bucket_public_access",
+  "CheckTitle": "Object Storage bucket does not allow anonymous access",
+  "CheckType": [],
+  "ServiceName": "storage",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "storage.bucket",
+  "Description": "**Object Storage buckets** are checked for **anonymous access**, either enabled on the bucket or granted by a bucket policy rule.",
+  "Risk": "Anonymous access lets **anyone on the internet** list or download objects. Buckets meant to be private then leak **data** at no cost to the attacker, often unnoticed.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Storage > Object Storage\n2. Open the bucket and remove anonymous access and anonymous policy rules",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Keep buckets **private** and grant access to named groups or service accounts. Serve public content through a dedicated bucket or a CDN, and document it.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

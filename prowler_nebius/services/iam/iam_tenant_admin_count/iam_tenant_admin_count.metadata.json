@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "iam_tenant_admin_count",
+  "CheckTitle": "Tenant has between two and four active administrators",
+  "CheckType": [],
+  "ServiceName": "iam",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "iam.tenant",
+  "Description": "The number of **active users** holding the **admin role on the tenant** is checked against `min_tenant_admins` (default 2) and `max_tenant_admins` (default 4) from the Prowler config.",
+  "Risk": "A **single administrator** is a single point of failure: if that account is lost or locked, no one can manage access. **Too many** administrators widen the set of accounts whose compromise gives full control of the tenant.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Administration > IAM\n2. Adjust the members of the group that holds the tenant admin role",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Keep **two to four** named administrators with strong authentication, and give everyone else narrower roles.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "identity-access"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

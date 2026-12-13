@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "vpc_security_group_default_not_in_use",
+  "CheckTitle": "Default security group of the network is not used by instances",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "vpc.security_group",
+  "Description": "The **default security group** of each network is checked for **instances** that use it, either explicitly or because an interface has no security group. Nebius creates it with rules that allow all traffic and does not allow editing them.",
+  "Risk": "The default group allows **all inbound traffic**. An instance that falls back to it is exposed on every port, often unnoticed because no one chose that group.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Create a security group with only the rules the instance needs\n2. Attach it to every network interface of the instance",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Give every instance its **own security group** with least-privilege rules, and never rely on the network's default group.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "trust-boundaries"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

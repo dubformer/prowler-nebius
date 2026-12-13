@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "vpc_security_group_allow_ingress_from_internet_to_any_port",
+  "CheckTitle": "Security group does not allow any port from the internet",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "vpc.security_group",
+  "Description": "**Security groups** attached to instances are checked for **any ingress rule** that admits traffic from `0.0.0.0/0`, `::/0` or any source, whatever the port.",
+  "Risk": "Every port open to the internet is an **attack surface** that is scanned continuously. Services exposed this way need their own hardening, authentication and monitoring, or they become an entry point.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. Review each internet-facing ingress rule of the group\n2. Restrict its sources to known addresses, or move the service behind a load balancer or VPN",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Expose to the internet only services designed for it, behind **authentication** and **TLS**, and document each exposure. Keep everything else on private networks.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "compute_disk_in_use",
+  "CheckTitle": "Compute disk is attached to an instance",
+  "CheckType": [],
+  "ServiceName": "compute",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "low",
+  "ResourceType": "compute.disk",
+  "Description": "**Disks** that are **not attached** to any instance are identified, for example boot disks left behind by deleted instances.",
+  "Risk": "Orphaned disks keep **data of retired systems**, including credentials and caches, outside the lifecycle of any running workload. They are easy to forget when access is reviewed or data is deleted on request.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "nebius compute disk delete --id <disk_id>",
+      "NativeIaC": "",
+      "Other": "1. Check that the disk holds nothing that must be kept\n2. Create a snapshot if the data may be needed\n3. Delete the disk",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Delete disks of **retired instances**, or snapshot them first when the data must be kept.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "forensics-ready"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

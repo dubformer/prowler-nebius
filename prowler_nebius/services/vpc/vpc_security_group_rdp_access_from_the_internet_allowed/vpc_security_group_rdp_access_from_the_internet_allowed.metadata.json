@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "vpc_security_group_rdp_access_from_the_internet_allowed",
+  "CheckTitle": "Security group does not allow RDP (TCP 3389) from the internet",
+  "CheckType": [],
+  "ServiceName": "vpc",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "critical",
+  "ResourceType": "vpc.security_group",
+  "Description": "**Security groups** attached to instances are checked for **ingress rules** that allow **TCP 3389** (RDP) from `0.0.0.0/0`, `::/0` or any source.",
+  "Risk": "An open **RDP** port invites **brute force** and **credential stuffing**, and exposes the service to **remote exploits**. A successful login gives an attacker a foothold inside the VPC.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "nebius vpc security-rule delete --id <rule_id>",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Network > Security groups\n2. Open the group and edit the ingress rule that allows TCP 3389\n3. Limit its sources to known addresses, or remove it and use a VPN",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Never expose **RDP** to the internet. Reach administrative ports over a **VPN** or a private network, and allow only known source addresses where that is impossible.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

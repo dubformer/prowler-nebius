@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "compute_instance_public_ip",
+  "CheckTitle": "Compute instance has no public IP address",
+  "CheckType": [],
+  "ServiceName": "compute",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "high",
+  "ResourceType": "compute.instance",
+  "Description": "**Compute instances** with a **public IP address** on any network interface are identified. Instances without one are reachable only from inside the VPC.",
+  "Risk": "**Internet-exposed instances** face automated scanning, **brute force** and **remote exploit** attempts. A compromise can lead to **data exfiltration** and **lateral movement** inside the VPC, and a public endpoint invites **DDoS**.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Compute > Virtual machines\n2. Open the instance and its network interface\n3. Remove the public IP address\n4. Reach the instance through a VPN or bastion instead",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Keep instances **private**: put services behind a load balancer or reverse proxy and reach administrative ports over a **VPN**. Where a public IP is required, restrict its security group to known sources.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "internet-exposed"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

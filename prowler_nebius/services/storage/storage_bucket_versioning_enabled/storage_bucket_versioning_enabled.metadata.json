@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "storage_bucket_versioning_enabled",
+  "CheckTitle": "Object Storage bucket has versioning enabled",
+  "CheckType": [],
+  "ServiceName": "storage",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "storage.bucket",
+  "Description": "**Object Storage buckets** are checked for **object versioning**, which keeps previous versions of overwritten and deleted objects.",
+  "Risk": "Without versioning, an **overwrite or deletion**, accidental or malicious such as **ransomware**, destroys the only copy of an object.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "nebius storage bucket update --id <bucket_id> --versioning-policy enabled",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Storage > Object Storage\n2. Open the bucket settings and enable versioning",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable **versioning** on buckets with data that cannot be recreated, with a **lifecycle rule** that expires old versions to control cost.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "resilience"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}

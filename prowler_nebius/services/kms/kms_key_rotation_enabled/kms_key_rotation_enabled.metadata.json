@@ -1,0 +1,33 @@
+{
+  "Provider": "nebius",
+  "CheckID": "kms_key_rotation_enabled",
+  "CheckTitle": "KMS symmetric key has automatic rotation within 365 days",
+  "CheckType": [],
+  "ServiceName": "kms",
+  "SubServiceName": "",
+  "ResourceIdTemplate": "",
+  "Severity": "medium",
+  "ResourceType": "kms.symmetric_key",
+  "Description": "**KMS symmetric keys** are checked for an **automatic rotation period** no longer than `max_kms_key_rotation_days` from the Prowler config (default 365).",
+  "Risk": "A key that is never rotated protects ever more data with **the same key material**, so a single compromise exposes all of it and cryptographic limits are approached over time.",
+  "RelatedUrl": "",
+  "AdditionalURLs": [],
+  "Remediation": {
+    "Code": {
+      "CLI": "",
+      "NativeIaC": "",
+      "Other": "1. In the Nebius console, open Security > Key Management\n2. Open the key and set a rotation period",
+      "Terraform": ""
+    },
+    "Recommendation": {
+      "Text": "Enable **automatic rotation** on every symmetric key, at least yearly.",
+      "Url": ""
+    }
+  },
+  "Categories": [
+    "encryption"
+  ],
+  "DependsOn": [],
+  "RelatedTo": [],
+  "Notes": ""
+}
