@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prowler-nebius"
+version = "0.1.0"
+description = "Nebius AI Cloud provider for Prowler, loaded as a plug-in"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "Dubformer" }]
+dependencies = [
+    # The plug-in contract (entry points prowler.providers / prowler.checks.<provider>) exists since 5.x;
+    # tested with the versions below. Raise the upper bound after testing a new Prowler release.
+    "prowler>=5.53,<5.56",
+    "nebius>=0.6.52,<0.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/dubformer/prowler-nebius"
+
+[project.entry-points."prowler.providers"]
+nebius = "prowler_nebius.nebius_provider:NebiusProvider"
+
+[tool.setuptools.packages.find]
+include = ["prowler_nebius*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.metadata.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
